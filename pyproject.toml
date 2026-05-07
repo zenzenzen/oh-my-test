@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "oh-my-test"
+version = "0.1.0"
+description = "Opinionated terminal formatter for tests, debugging, and agents."
+readme = "README.md"
+requires-python = ">=3.12"
+authors = [{ name = "Johnson" }]
+license = { text = "MIT" }
+dependencies = [
+    "rich>=13,<15",
+    "click>=8,<9",
+    "pydantic>=2,<3",
+]
+
+[project.optional-dependencies]
+loguru = ["loguru>=0.7,<1"]
+dev = ["pytest>=8,<10", "pytest-snapshot>=0.9,<1", "ruff>=0.5,<1"]
+
+[project.scripts]
+oh-my-test = "oh_my_test.cli:main"
+
+[tool.setuptools.package-data]
+oh_my_test = ["configs/*.toml"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
