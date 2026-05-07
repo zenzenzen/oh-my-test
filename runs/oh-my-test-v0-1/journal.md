@@ -26,3 +26,10 @@ evidence before readiness claims.
 - Branch: `pr/collaboration-workflow`
 - Scope: contribution workflow, local PR template, gitignore, and run journal
 - Gate: repository is ready for phase-scoped implementation branches
+
+### RJ-0004 — Phase 0 Scaffold
+
+- Branch: `pr/phase-0-scaffold`
+- Scope: packaging metadata, manifest, helper scripts, importable package stub, CLI version stub
+- Evidence: `uv run --python 3.12 oh-my-test --version` returned `oh-my-test, version 0.1.0`
+- Gate: Phase 0 skeleton is ready for Phase 1 theming foundation work
