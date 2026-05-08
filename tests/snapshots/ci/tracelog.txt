@@ -1,0 +1,6 @@
+========================================
+/work/app.py:10 in main
+  raise ValueError()
+/venv/site-packages/lib.py:5 in call
+  main()
+ValueError: bad value
