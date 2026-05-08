@@ -33,3 +33,10 @@ evidence before readiness claims.
 - Scope: packaging metadata, manifest, helper scripts, importable package stub, CLI version stub
 - Evidence: `uv run --python 3.12 oh-my-test --version` returned `oh-my-test, version 0.1.0`
 - Gate: Phase 0 skeleton is ready for Phase 1 theming foundation work
+
+### RJ-0005 — Phase 1 Theming Foundation
+
+- Branch: `pr/phase-1-theming`
+- Scope: config dataclasses, packaged default/bold-debug TOML, token catalog validation, and minimal `doctor --style`
+- Evidence: `uv run --python 3.12 --extra dev pytest -q` passed; `uv run --python 3.12 --extra dev oh-my-test doctor --style bold-debug` exited 0 with every catalog entry resolved
+- Risk: `SPEC.md` §1 still shows top-level `configs/`; runtime configs live under `src/oh_my_test/configs/` to match package data
