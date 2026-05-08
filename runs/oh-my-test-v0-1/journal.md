@@ -40,3 +40,10 @@ evidence before readiness claims.
 - Scope: config dataclasses, packaged default/bold-debug TOML, token catalog validation, and minimal `doctor --style`
 - Evidence: `uv run --python 3.12 --extra dev pytest -q` passed; `uv run --python 3.12 --extra dev oh-my-test doctor --style bold-debug` exited 0 with every catalog entry resolved
 - Risk: `SPEC.md` §1 still shows top-level `configs/`; runtime configs live under `src/oh_my_test/configs/` to match package data
+
+### RJ-0006 — Phase 2 Parser
+
+- Branch: `pr/phase-2-parser`
+- Scope: record dataclasses, nested JSON unwrapping, HTTP failure canonicalization, traceback parsing, NetSuite fixture and parser golden
+- Evidence: `uv run --python 3.12 --extra dev pytest -q` passed; `uv run --python 3.12 --extra dev ruff check .` passed
+- Gate: NetSuite golden must include `HttpFailure` plus surrounding `TracebackData` with user frame marked
