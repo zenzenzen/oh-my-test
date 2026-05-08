@@ -1,0 +1,57 @@
+[
+  {
+    "method": "POST",
+    "url": "https://8296871-sb1.suitetalk.api.netsuite.com/services/rest/record/v1/salesOrder/682/!transform/invoice",
+    "status": 400,
+    "title": "Bad Request",
+    "code": "USER_ERROR",
+    "path": "item.items[0]",
+    "detail": "Error while accessing a resource. You have entered an Invalid Field Value 682 for the following field: item.",
+    "raw": {
+      "method": "POST",
+      "url": "https://8296871-sb1.suitetalk.api.netsuite.com/services/rest/record/v1/salesOrder/682/!transform/invoice",
+      "error": {
+        "type": "https://www.rfc-editor.org/rfc/rfc9110.html#section-15.5.1",
+        "title": "Bad Request",
+        "status": 400,
+        "o:errorDetails": [
+          {
+            "detail": "Error while accessing a resource. You have entered an Invalid Field Value 682 for the following field: item.",
+            "o:errorPath": "item.items[0]",
+            "o:errorCode": "USER_ERROR"
+          }
+        ]
+      },
+      "object_name": "service_invoice",
+      "reason": "post_failed"
+    },
+    "source": {
+      "level": "INFO",
+      "message": "[debug] post.fail: {\"method\":\"POST\",\"url\":\"https://8296871-sb1.suitetalk.api.netsuite.com/services/rest/record/v1/salesOrder/682/!transform/invoice\",\"error\":\"{\\\"type\\\":\\\"https://www.rfc-editor.org/rfc/rfc9110.html#section-15.5.1\\\",\\\"title\\\":\\\"Bad Request\\\",\\\"status\\\":400,\\\"o:errorDetails\\\":[{\\\"detail\\\":\\\"Error while accessing a resource. You have entered an Invalid Field Value 682 for the following field: item.\\\",\\\"o:errorPath\\\":\\\"item.items[0]\\\",\\\"o:errorCode\\\":\\\"USER_ERROR\\\"}]}\",\"object_name\":\"service_invoice\",\"reason\":\"post_failed\"}",
+      "timestamp": "2026-01-01T00:00:00",
+      "logger_name": null,
+      "extra": {}
+    }
+  },
+  {
+    "exception_type": "bps.sdks.netsuite.exceptions.NetsuiteResponseError",
+    "exception_message": "NetSuite request failed with status 400",
+    "frames": [
+      {
+        "filename": "/Users/dev/ai-gen-tooling/atlas/invoice_sync.py",
+        "lineno": 88,
+        "function": "build_invoice",
+        "source_line": "submit_invoice()",
+        "is_user_code": true
+      },
+      {
+        "filename": "/Users/dev/project/.venv/lib/python3.12/site-packages/netsuite/client.py",
+        "lineno": 40,
+        "function": "post",
+        "source_line": "raise response_error",
+        "is_user_code": false
+      }
+    ],
+    "cause": null
+  }
+]
