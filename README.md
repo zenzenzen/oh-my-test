@@ -1,114 +1,131 @@
 # oh-my-test
 
-> Drop-in opinionated terminal formatter for Python tests, debug runs, and
-> agent-readable output. Overloads existing `loguru` and `logging` calls
-> without touching call sites — fill-in-the-blanks formatting for both
-> humans and agents.
+> A drop-in formatter for Python test, debug, and agent-facing terminal output.
 
-**Status:** v0.1 spec, pre-implementation.
+`oh-my-test` exists because real integration failures often arrive as one
+giant, double-escaped log line. The useful facts are there, but humans and
+agents both waste time unpacking them.
 
-## What it does
-
-You add one line to your process startup:
+The goal is simple: turn existing Python log output into terminal-readable and
+agent-readable artifacts without forcing call sites to adopt a new logging API.
 
 ```python
-import oh_my_test; oh_my_test.install()
+import oh_my_test
+
+oh_my_test.install()  # planned public runtime integration
 ```
 
-…and your existing `logger.info(...)` calls — the ones currently emitting
-walls of escaped JSON — start rendering as framed error summaries, aligned
-KV blocks, focused tracebacks, and structured payload dumps. No call-site
-changes. No new logging API.
+That one-liner is the north star. Existing `logger.info(...)`,
+`logger.debug(...)`, stdlib logging, loguru, and print-style output should keep
+working; `oh-my-test` is the rendering layer on top.
 
-`oh-my-test` is the rendering layer that turns this:
+## What It Values
 
-```
-[debug] post.fail: {"error": "NetSuite request failed with status 400: {\"type\":\"https://www.rfc-editor.org/rfc/rfc9110.html#section-15.5.1\",\"title\":\"Bad Request\",\"status\":400,\"o:errorDetails\":[{\"detail\":\"Error while accessing a resource…
-```
+`oh-my-test` is built around a few hard preferences:
 
-…into this:
+- **Drag-and-drop integration.** If users need to rewrite every logging call,
+  the package has failed.
+- **Readable terminal artifacts.** Error summaries should expose `status`,
+  `code`, `path`, and `detail` without regex gymnastics.
+- **Agent-readable structure.** Output should have stable delimiters,
+  predictable key/value blocks, and deterministic plain-text snapshots.
+- **Fewer, larger modules.** The package favors a small source tree that can be
+  read top-to-bottom: parser, renderer, bridge, CLI.
+- **Configs carry the personality.** Visual and structural style belongs in
+  TOML where possible, not scattered through Python.
+- **Predictable degradation.** No TTY, missing loguru, unknown width, or failed
+  install should not be enough to crash the caller's program.
 
-```
-─────────────────────────────────────────────────────────────────
-  CRITICAL ERROR SUMMARY
-─────────────────────────────────────────────────────────────────
+## Current Status
 
-  exception : bps.sdks.netsuite.exceptions.NetsuiteResponseError
+The project is in v0.1 implementation, with Spec Phases 1-3 complete:
 
-  failure #1
-    method  : POST
-    url     : https://8296871-sb1.suitetalk.api.netsuite.com/.../!transform/invoice
-    status  : 400
-    title   : Bad Request
-    code    : USER_ERROR
-    path    : item.items[0]
-    detail  : Error while accessing a resource. You have entered an
-              Invalid Field Value 682 for the following field: item.
-```
+- Phase 1: theming foundation, `default` and `bold-debug` configs, token
+  catalog validation, minimal `doctor --style`.
+- Phase 2: parser records, nested JSON unwrapping, HTTP failure detection,
+  traceback parsing, and a NetSuite failure golden fixture.
+- Phase 3: plain ASCII renderer primitives and deterministic snapshot tests.
 
-## Reading order
+Not implemented yet:
 
-If you are picking this project up cold, read in this order:
+- `oh_my_test.install()`, `uninstall()`, and `installed()`
+- runtime bridges for loguru, stdlib logging, and print capture
+- full CLI commands: `demo`, `render`, `wrap`, full `doctor`
+- Markdown sidecars
+- final `ci` and `agent` style configs
+- `bold-debug` ANSI visual parity
 
-1. **[`intent.md`](intent.md)** — why the package exists, what it refuses to
-   become, and the design principles.
-2. **[`ubiquitous_language.md`](ubiquitous_language.md)** — the vocabulary
-   used everywhere else. Don't skip; the names matter.
-3. **[`SPEC.md`](SPEC.md)** — full technical spec: module layout, public
-   API, parser/renderer behavior, configs, CLI, packaging.
+## Install
 
-These three files are the source of truth. The implementation must conform
-to them; if there is a conflict, the spec wins and the code gets fixed.
-
-## Status
-
-Pre-implementation. The repo currently contains:
-
-- ✅ `intent.md`
-- ✅ `ubiquitous_language.md`
-- ✅ `SPEC.md`
-- ✅ `README.md` (this file)
-- ⏳ `pyproject.toml`, `src/oh_my_test/`, `tests/`, `configs/` — not yet built
-
-Build order is fully specified in [`SPEC.md` §16](SPEC.md). The summary:
-
-1. **Skeleton** — repo layout, stub modules, `pyproject.toml`.
-2. **Theming foundation** — `config.py`, `configs/default.toml` (data
-   anchor), and `configs/bold-debug.toml` (visual anchor — the screenshot).
-3. **Parser** — Records, detection, JSON unwrap. NetSuite fixture parses
-   to the golden Record list.
-4. **Primitives in plain text** — `core.py` rendered through `ci` style
-   only. Validates structure without color review.
-5. **bold-debug visual parity** — _the load-bearing milestone_. The
-   NetSuite fixture, rendered with `bold-debug`, must visually match the
-   screenshot in `intent.md` §1. Phases 6–9 do not begin until this gate
-   passes.
-6. **Bridges** — loguru / stdlib / print integrations.
-7. **CLI** — `demo`, `render`, `wrap`, `doctor`.
-8. **Markdown sidecar.**
-9. **`ci` and `agent` styles** — final palette variants; full snapshot
-   grid green.
-
-`bold-debug` is the **design anchor**; `default` is the **data anchor**.
-When in doubt, that distinction decides which file to update.
-
-## Install (once implemented)
+For local CLI use from this checkout:
 
 ```bash
-# Recommended: uv tool install for global CLI
 uv tool install /Users/dev/ai-gen-tooling/oh-my-test --python 3.12 --reinstall
-
-# Editable dev install
-cd /Users/dev/ai-gen-tooling/oh-my-test
-python3.12 -m venv .venv && source .venv/bin/activate
-python -m pip install -e '.[loguru,dev]'
 ```
 
-## Why "oh-my-test"
+For development:
 
-The name riffs on `oh-my-zsh` — same drag-and-drop, same opinionated
-defaults, same "you can edit the configs but you mostly won't need to".
-Targeting test/debug/agent output, not shell prompts.
+```bash
+cd /Users/dev/ai-gen-tooling/oh-my-test
+uv run --python 3.12 --extra dev pytest -q
+```
+
+The current CLI surface is intentionally small:
+
+```bash
+uv run --python 3.12 --extra dev oh-my-test doctor --style bold-debug
+```
+
+## Python Surface Today
+
+The package currently exports renderer primitives:
+
+```python
+import oh_my_test
+
+oh_my_test.badge
+oh_my_test.frame
+oh_my_test.kv_block
+oh_my_test.payload_block
+oh_my_test.tracelog
+```
+
+Implementation details live behind dotted module paths:
+
+- `oh_my_test.config`
+- `oh_my_test.parser`
+- `oh_my_test.core`
+
+## What It Is Not
+
+`oh-my-test` is deliberately not:
+
+- a replacement for `logging` or `loguru`
+- a pytest replacement or test runner
+- a structured logging schema
+- a telemetry pipeline
+- a web framework
+- a plugin marketplace or renderer ecosystem
+
+It pairs with existing tools. It does not try to own the whole stack.
+
+## Reading Order
+
+If you are picking up the project cold, read:
+
+1. [`intent.md`](intent.md) — purpose, values, non-goals, and success criteria.
+2. [`ubiquitous_language.md`](ubiquitous_language.md) — project vocabulary.
+3. [`SPEC.md`](SPEC.md) — technical spec and phase gates.
+4. [`runs/oh-my-test-v0-1/journal.md`](runs/oh-my-test-v0-1/journal.md) —
+   implementation history and gate evidence.
+
+## Development Checks
+
+```bash
+uv run --python 3.12 --extra dev pytest -q
+uv run --python 3.12 --extra dev ruff check .
+uv run --python 3.12 --extra dev oh-my-test doctor --style bold-debug
+```
 
 ## License
 
