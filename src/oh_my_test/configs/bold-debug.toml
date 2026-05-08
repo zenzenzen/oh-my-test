@@ -1,0 +1,81 @@
+[meta]
+name = "bold-debug"
+description = "NetSuite-style debug aesthetic - pink critical panels, yellow status highlights, red detail."
+extends = "default"
+schema_version = 1
+
+[width]
+default = 100
+max = 140
+
+[glyphs]
+rule_thin = "-"
+rule_thick = "="
+rule_double = "#"
+frame_corner_tl = "+"
+frame_corner_tr = "+"
+frame_corner_bl = "+"
+frame_corner_br = "+"
+frame_side = "|"
+ellipsis = "..."
+focus_marker = ">"
+
+[badges]
+ok    = { label = " ok  ", color = "bold green" }
+info  = { label = "info ", color = "bold blue" }
+warn  = { label = "warn ", color = "bold yellow" }
+error = { label = "error", color = "bold white on red" }
+debug = { label = "debug", color = "bold cyan" }
+skip  = { label = "skip ", color = "dim white" }
+retry = { label = "retry", color = "bold orange3" }
+
+[colors]
+"frame.title" = "bold white on bright_magenta"
+"frame.title_pad" = "white on bright_magenta"
+"frame.border" = "bright_magenta"
+"frame.rule" = "bright_magenta"
+"section.title" = "bold bright_magenta"
+"section.label" = "bright_magenta"
+"kv.key" = "dim white"
+"kv.value" = "white"
+"kv.value_emphasis" = "bold yellow on grey15"
+"payload.brace" = "bright_cyan"
+"payload.key" = "bright_cyan"
+"payload.string" = "yellow"
+"payload.number" = "magenta"
+"payload.null" = "dim white"
+"payload.bool" = "bold magenta"
+"tracelog.user_frame" = "bold yellow"
+"tracelog.lib_frame" = "dim white"
+"tracelog.exception" = "bold red"
+"tracelog.source_line" = "white"
+"tracelog.focus_arrow" = "bold yellow"
+"http.method" = "bold cyan"
+"http.url" = "underline white"
+"http.status_2xx" = "bold green"
+"http.status_3xx" = "bold cyan"
+"http.status_4xx" = "bold yellow on grey15"
+"http.status_5xx" = "bold white on red"
+"http.title" = "bold yellow"
+"http.code" = "bold yellow"
+"http.path" = "white"
+"http.detail" = "bright_red"
+"artifact.label" = "dim cyan"
+"artifact.path" = "underline cyan"
+
+[payload]
+default_mode = "full"
+preview_max_string = 120
+preview_max_array = 8
+redaction_keys = ["password", "token", "secret", "api_key", "authorization", "cookie", "set-cookie"]
+
+[behavior]
+auto_unwrap_json_strings = true
+strip_double_escapes = true
+detect_http_failures = true
+mark_user_frames = true
+emphasize_status_codes = true
+status_highlight_cutoff = 400
+critical_error_summary_glyphs = "thick"
+title_bar_padding = 1
+focus_marker_user_frame = true
