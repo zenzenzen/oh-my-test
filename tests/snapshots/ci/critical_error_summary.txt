@@ -1,0 +1,19 @@
++==========================================================+
+| CRITICAL ERROR SUMMARY                                   |
+| HTTP FAILURE                                             |
+| -------------------------------------------------------- |
+|   method : POST                                          |
+|   url    : https://example.test/invoice                  |
+|   status : 400                                           |
+|   title  : Bad Request                                   |
+|   code   : USER_ERROR                                    |
+|   path   : item.items[0]                                 |
+|   detail : Invalid item.                                 |
+|                                                          |
+| ======================================================== |
+| /work/app.py:10 in main                                  |
+|   raise ValueError()                                     |
+| /venv/site-packages/lib.py:5 in call                     |
+|   main()                                                 |
+| ValueError: bad value                                    |
++==========================================================+

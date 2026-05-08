@@ -47,3 +47,10 @@ evidence before readiness claims.
 - Scope: record dataclasses, nested JSON unwrapping, HTTP failure canonicalization, traceback parsing, NetSuite fixture and parser golden
 - Evidence: `uv run --python 3.12 --extra dev pytest -q` passed; `uv run --python 3.12 --extra dev ruff check .` passed
 - Gate: NetSuite golden must include `HttpFailure` plus surrounding `TracebackData` with user frame marked
+
+### RJ-0007 — Phase 3 Plain-Text Primitives
+
+- Branch: `pr/phase-3-primitives`
+- Scope: ASCII renderer, public primitive re-exports, fixed-width primitive snapshots, and mixed-record render coverage
+- Evidence: `uv run --python 3.12 --extra dev pytest -q` passed twice; `uv run --python 3.12 --extra dev ruff check .` passed
+- Gate: deterministic plain-text snapshots under `tests/snapshots/ci/`

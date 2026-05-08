@@ -1,0 +1,9 @@
+HTTP FAILURE
+--------------------------------------------------------------------------------
+  method : POST
+  url    : https://example.test/invoice
+  status : 400
+  title  : Bad Request
+  code   : USER_ERROR
+  path   : item.items[0]
+  detail : Invalid item.
