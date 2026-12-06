@@ -1,5 +1,7 @@
 # oh-my-test
 
+![oh-my-test: Make Python test and debug output easier to read.](.github/branding/banner.jpg)
+
 > A drop-in formatter for Python test, debug, and agent-facing terminal output.
 
 `oh-my-test` exists because real integration failures often arrive as one
